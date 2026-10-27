@@ -1,0 +1,833 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&display=swap');
+/* Pip-Boy 3000-inspired presentation layer for Medical Helper.
+   Original app logic and non-Pip-Boy theme remain intact. */
+.app.pipboy {
+  --pip-green: #a8ff79;
+  --pip-green-bright: #c4ff9e;
+  --pip-green-dim: #6da84e;
+  --pip-ink: #101a0d;
+  --pip-panel: #182616;
+  --pip-panel-2: #1e3019;
+  --pip-line: #8ecb68;
+  --pip-muted: #9bb88b;
+  min-height: 100vh;
+  color: var(--pip-green);
+  background:
+    radial-gradient(ellipse at 50% 25%, #304d24 0%, #172817 48%, #0b1209 100%);
+  font-family: "Courier New", "Lucida Console", monospace;
+  letter-spacing: .025em;
+}
+.app.pipboy::before {
+  content: "";
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, #020800 4px, #020800 5px);
+  mix-blend-mode: multiply;
+}
+.app.pipboy::after {
+  content: "";
+  position: fixed;
+  z-index: 29;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background: radial-gradient(ellipse at center, transparent 42%, #000 100%);
+}
+.app.pipboy .header {
+  min-height: 86px;
+  height: auto;
+  background: #101a0d;
+  border-bottom: 2px solid var(--pip-green);
+  box-shadow: 0 5px 0 #080d06, 0 0 22px #8cff5830;
+  backdrop-filter: none;
+}
+.app.pipboy .brand { gap: 14px; text-transform: uppercase; letter-spacing: .08em; }
+.app.pipboy .logo {
+  border-radius: 50%;
+  width: 48px; height: 48px;
+  color: var(--pip-green);
+  background: #1c2b16;
+  border: 2px solid var(--pip-green);
+  box-shadow: inset 0 0 0 4px #101a0d, 0 0 14px #a8ff7940;
+}
+.app.pipboy .logo:after { inset: 5px; border: 1px dashed var(--pip-green); border-radius: 50%; }
+.app.pipboy .brand-copy span { font-family: inherit; font-size: 19px; letter-spacing: .09em; text-shadow: 0 0 10px #9dff6a55; }
+.app.pipboy .brand-copy small { color: var(--pip-muted); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+.app.pipboy button,
+.app.pipboy textarea,
+.app.pipboy input { font-family: inherit; letter-spacing: .025em; }
+.app.pipboy button { border-radius: 2px; }
+.app.pipboy .new-chat,
+.app.pipboy .history-button,
+.app.pipboy .pipboy-toggle {
+  color: var(--pip-green);
+  background: #172515;
+  border: 1px solid var(--pip-green-dim);
+  border-radius: 2px;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: .06em;
+  box-shadow: inset 0 0 0 1px #0b1308;
+}
+.app.pipboy .new-chat:hover,
+.app.pipboy .history-button:hover,
+.app.pipboy .pipboy-toggle:hover { color: #101a0d; background: var(--pip-green); transform: none; }
+.pipboy-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 9px 11px; cursor: pointer; }
+.toggle-led { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: #a8ff79; box-shadow: 0 0 8px #a8ff79; }
+.app:not(.pipboy) .pipboy-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 9px 11px; cursor: pointer; }
+.app:not(.pipboy) .toggle-led { background: #8794a6; box-shadow: none; }
+.app.pipboy .header-badge { color: var(--pip-muted); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+.app.pipboy .hero { max-width: 1000px; padding-top: 54px; }
+.app.pipboy .eyebrow {
+  color: var(--pip-green);
+  background: #172515;
+  border: 1px solid var(--pip-green-dim);
+  border-radius: 2px;
+  box-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: 11px;
+}
+.app.pipboy .hero h1 {
+  color: var(--pip-green-bright);
+  font-family: "Courier New", monospace;
+  font-size: clamp(30px, 4.2vw, 49px);
+  line-height: 1.16;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  text-shadow: 0 0 16px #9cff6b45;
+}
+.app.pipboy .hero h1 span { color: var(--pip-green); background: none; -webkit-text-fill-color: currentColor; }
+.app.pipboy .hero p { color: #b0c99e; font-size: 14px; line-height: 1.75; }
+.app.pipboy .workspace { max-width: 960px; }
+.app.pipboy .card,
+.app.pipboy .assistant-bubble {
+  background: linear-gradient(135deg, #1a2a16f5, #111d0ff5);
+  border: 1px solid var(--pip-line);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 3px #0d170b, inset 0 0 0 4px #486b37, 0 0 24px #9bff6520;
+  backdrop-filter: none;
+}
+.app.pipboy .welcome { padding: 21px 23px; }
+.app.pipboy .welcome-icon,
+.app.pipboy .bot-avatar {
+  color: var(--pip-green);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.app.pipboy .specialist-icon {
+  color: var(--pip-green);
+  background: #21351a;
+  border: 1px solid var(--pip-green-dim);
+  border-radius: 2px;
+}
+.app.pipboy .welcome strong,
+.app.pipboy .answer h3,
+.app.pipboy .specialist strong { color: var(--pip-green-bright); text-transform: uppercase; letter-spacing: .06em; }
+.app.pipboy .welcome p,
+.app.pipboy .specialist p,
+.app.pipboy .questions-hint { color: var(--pip-muted); }
+.app.pipboy .composer { padding: 22px; }
+.app.pipboy .composer-label { color: var(--pip-green-bright); text-transform: uppercase; letter-spacing: .09em; font-size: 12px; }
+.app.pipboy .composer-label small { color: var(--pip-muted); }
+.app.pipboy .composer textarea,
+.app.pipboy .auth-form input {
+  color: var(--pip-green-bright);
+  background: #0b1409;
+  border: 1px solid var(--pip-green-dim);
+  border-radius: 2px;
+  outline: none;
+  box-shadow: inset 0 0 12px #0008;
+}
+.app.pipboy .composer textarea { min-height: 135px; }
+.app.pipboy .composer textarea:focus,
+.app.pipboy .auth-form input:focus { border-color: var(--pip-green-bright); box-shadow: 0 0 0 1px var(--pip-green), inset 0 0 12px #0008; }
+.app.pipboy .composer textarea::placeholder { color: #769568; }
+.app.pipboy .examples button {
+  color: var(--pip-green);
+  border: 1px dashed var(--pip-green-dim);
+  border-radius: 2px;
+  background: #172515;
+  font-size: 11px;
+}
+.app.pipboy .examples button:hover { color: #101a0d; background: var(--pip-green); }
+.app.pipboy .composer-bottom { border-top: 1px solid #527541; padding-top: 14px; }
+.app.pipboy .composer-bottom > span { color: var(--pip-muted); font-size: 11px; }
+.app.pipboy .primary,
+.app.pipboy .send-button {
+  color: #101a0d;
+  background: var(--pip-green);
+  border: 1px solid var(--pip-green-bright);
+  border-radius: 2px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  box-shadow: 0 0 14px #a8ff7930;
+}
+.app.pipboy .primary:hover { background: var(--pip-green-bright); transform: none; }
+.app.pipboy .primary:disabled { opacity: .35; }
+.app.pipboy .user-avatar { color: var(--pip-green); background: #1c2b16; border: 1px solid var(--pip-green-dim); border-radius: 2px; }
+.app.pipboy .user-bubble { color: #111a0e; background: var(--pip-green); border: 1px solid var(--pip-green-bright); border-radius: 2px; box-shadow: none; }
+.app.pipboy .assistant-bubble { color: var(--pip-green); }
+.app.pipboy .urgency { color: var(--pip-green-bright); background: #24381d; border: 1px solid var(--pip-green-dim); border-radius: 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.app.pipboy .urgency.urgent { color: #ffb3a7; background: #391b15; border-color: #c76a54; }
+.app.pipboy .urgency.soon { color: #ffe29b; background: #382f15; border-color: #b79b42; }
+.app.pipboy .answer-summary,
+.app.pipboy .item,
+.app.pipboy .bubble { color: #c1dbae; }
+.app.pipboy .answer-grid,
+.app.pipboy .questions { border-color: #496a38; }
+.app.pipboy .item span { color: var(--pip-green); }
+.app.pipboy .questions button { color: #b7d4a6; border-color: #2d4723; }
+.app.pipboy .questions button:hover { color: var(--pip-green-bright); transform: none; }
+.app.pipboy .questions button b { color: var(--pip-green); background: #24391c; border: 1px solid var(--pip-green-dim); border-radius: 2px; }
+.app.pipboy .questions button svg { color: var(--pip-green-dim); }
+.app.pipboy .answer-category { color: var(--pip-green); background: #1b2b15; border: 1px solid var(--pip-green-dim); border-radius: 2px; }
+.app.pipboy .disclaimer,
+.app.pipboy .notice {
+  color: #b0c99e;
+  background: #172515;
+  border: 1px solid #557a40;
+  border-radius: 2px;
+}
+.app.pipboy .notice strong { color: var(--pip-green-bright); text-transform: uppercase; letter-spacing: .08em; }
+.app.pipboy .notice p { color: #a6c395; }
+.app.pipboy .notice > svg { color: var(--pip-green); }
+.app.pipboy .error { color: #ffb3a7; background: #301912; border-color: #a84e3c; border-radius: 2px; }
+.app.pipboy footer { color: #8ba87a; border-top: 1px solid #3b5a2c; font-family: inherit; text-transform: uppercase; font-size: 10px; letter-spacing: .09em; }
+.app.pipboy .history-overlay { background: #050a04cc; backdrop-filter: blur(3px); }
+.app.pipboy .history-panel {
+  color: var(--pip-green);
+  background: #111d0f;
+  border-left: 2px solid var(--pip-green);
+  box-shadow: -10px 0 40px #0009, inset 0 0 30px #9cff6b0c;
+}
+.app.pipboy .history-title { border-color: #496a38; }
+.app.pipboy .history-title h2 { color: var(--pip-green-bright); font-family: inherit; text-transform: uppercase; letter-spacing: .06em; }
+.app.pipboy .history-title p,
+.app.pipboy .history-empty span,
+.app.pipboy .history-item span,
+.app.pipboy .history-item small,
+.app.pipboy .account-content p { color: var(--pip-muted); }
+.app.pipboy .icon-button,
+.app.pipboy .history-item,
+.app.pipboy .auth-switch,
+.app.pipboy .clear-history {
+  color: var(--pip-green);
+  background: #172515;
+  border: 1px solid var(--pip-green-dim);
+  border-radius: 2px;
+}
+.app.pipboy .history-item:hover { border-color: var(--pip-green); background: #20331a; }
+.app.pipboy .auth-form label { color: var(--pip-green-bright); }
+.app.pipboy .account-email { color: var(--pip-green); }
+.app.pipboy .classification-status { color: var(--pip-green); }
+.app.pipboy .typing span { background: var(--pip-green); }
+@media (max-width: 760px) {
+  .app.pipboy .header { align-items: flex-start; gap: 12px; padding: 13px 14px; flex-wrap: wrap; }
+  .app.pipboy .header-actions { width: 100%; flex-wrap: wrap; gap: 6px; }
+  .app.pipboy .header-badge { display: none; }
+  .app.pipboy .hero { padding: 38px 18px 28px; }
+  .app.pipboy .hero h1 { letter-spacing: 0; }
+  .app.pipboy .workspace { padding-inline: 12px; }
+  .app.pipboy .answer-grid { grid-template-columns: 1fr; gap: 14px; }
+  .app.pipboy .composer { padding: 16px; }
+  .app.pipboy .composer-bottom { align-items: flex-start; gap: 12px; }
+  .app.pipboy .pipboy-toggle { margin-right: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app.pipboy *, .app.pipboy *::before, .app.pipboy *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+
+/* Reference pass: pip-boy.com terminal typography, grid cards and hover interference. */
+
+.app.pipboy {
+  --pip-green: #00ff00;
+  --pip-green-bright: #98ffa1;
+  --pip-green-dim: #006600;
+  --pip-muted: #8caf8c;
+  --pip-card: rgba(0, 255, 0, .045);
+  font-family: 'Roboto Mono', 'Lucida Console', monospace;
+  background:
+    linear-gradient(rgba(0, 255, 0, .018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 0, .018) 1px, transparent 1px),
+    radial-gradient(ellipse at center, #001700 0%, #000900 65%, #000 100%);
+  background-size: 24px 24px, 24px 24px, auto;
+}
+.app.pipboy .header {
+  border-bottom: 1px solid var(--pip-green);
+  box-shadow: 0 1px 0 #003b00, 0 0 18px #00ff001b;
+}
+.app.pipboy .hero h1,
+.app.pipboy .answer h3,
+.app.pipboy .welcome strong,
+.app.pipboy .specialist strong,
+.app.pipboy .history-title h2 {
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 500;
+  letter-spacing: .015em;
+  text-shadow: 0 0 1px var(--pip-green-bright), 0 0 8px #00ff0028;
+}
+.app.pipboy .hero h1 { text-transform: none; }
+.app.pipboy .hero h1 span { color: var(--pip-green-bright); }
+.app.pipboy .hero p,
+.app.pipboy .welcome p,
+.app.pipboy .answer-summary,
+.app.pipboy .item,
+.app.pipboy .specialist p,
+.app.pipboy .notice p { font-size: 13px; line-height: 1.75; }
+.app.pipboy .eyebrow,
+.app.pipboy .composer-label,
+.app.pipboy .answer h3,
+.app.pipboy .notice strong {
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.app.pipboy .card,
+.app.pipboy .assistant-bubble {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--pip-card);
+  border: 1px solid var(--pip-green-dim);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #00ff000d;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+.app.pipboy .card > *,
+.app.pipboy .assistant-bubble > * {
+  position: relative;
+  z-index: 2;
+}
+.app.pipboy .card::before,
+.app.pipboy .assistant-bubble::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--pip-green), var(--pip-green)) left top / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) left top / 1px 18px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right top / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right top / 1px 18px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) left bottom / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) left bottom / 1px 18px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right bottom / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right bottom / 1px 18px no-repeat;
+  transition: opacity .12s ease;
+}
+.app.pipboy .card::after,
+.app.pipboy .assistant-bubble::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -30% 0;
+  opacity: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 0, .20) 0,
+    rgba(0, 255, 0, .20) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  transform: translateY(-18%);
+}
+.app.pipboy .card:hover,
+.app.pipboy .card:focus-within,
+.app.pipboy .assistant-bubble:hover {
+  border-color: var(--pip-green);
+  background-color: rgba(0, 255, 0, .065);
+  box-shadow: 0 0 12px #00ff0027, inset 0 0 20px #00ff000a;
+}
+.app.pipboy .card:hover::before,
+.app.pipboy .card:focus-within::before,
+.app.pipboy .assistant-bubble:hover::before { opacity: 1; }
+.app.pipboy .card:hover::after,
+.app.pipboy .card:focus-within::after,
+.app.pipboy .assistant-bubble:hover::after {
+  opacity: .48;
+  animation: pipboy-card-interference .62s steps(5, end) infinite;
+}
+@keyframes pipboy-card-interference {
+  0% { transform: translateY(-24%); opacity: .15; }
+  22% { transform: translateY(-5%); opacity: .55; }
+  47% { transform: translateY(-18%); opacity: .25; }
+  71% { transform: translateY(2%); opacity: .65; }
+  100% { transform: translateY(-12%); opacity: .35; }
+}
+.app.pipboy .welcome,
+.app.pipboy .composer { box-shadow: inset 0 0 0 1px #00ff000b; }
+.app.pipboy .answer-grid { border-top: 1px solid #006600; }
+.app.pipboy .answer h3 { padding-bottom: 8px; border-bottom: 1px solid #006600; }
+.app.pipboy .specialist { border-bottom: 1px dotted #006600; padding: 10px 0; }
+.app.pipboy .questions button {
+  background: rgba(0, 255, 0, .025);
+  border: 1px solid #005600;
+  border-radius: 2px;
+}
+.app.pipboy .questions button:hover,
+.app.pipboy .questions button:focus-visible {
+  border-color: var(--pip-green);
+  box-shadow: 0 0 9px #00ff0027;
+}
+.app.pipboy .new-chat,
+.app.pipboy .history-button,
+.app.pipboy .pipboy-toggle,
+.app.pipboy .primary,
+.app.pipboy .send-button,
+.app.pipboy .examples button {
+  font-family: 'Roboto Mono', monospace;
+  letter-spacing: .015em;
+  text-transform: none;
+}
+.app.pipboy .new-chat:hover,
+.app.pipboy .history-button:hover,
+.app.pipboy .pipboy-toggle:hover {
+  color: #001100;
+  background: var(--pip-green);
+  box-shadow: 0 0 10px #00ff0055;
+}
+.app.pipboy .history-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(0, 255, 0, .035);
+}
+.app.pipboy .history-item:hover {
+  border-color: var(--pip-green);
+  box-shadow: 0 0 10px #00ff0027;
+}
+.app.pipboy .composer textarea,
+.app.pipboy .auth-form input {
+  border-color: #006600;
+  background: rgba(0, 0, 0, .42);
+}
+.app.pipboy .composer textarea:focus,
+.app.pipboy .auth-form input:focus {
+  border-color: var(--pip-green);
+  box-shadow: 0 0 0 1px #00ff0040, 0 0 12px #00ff001d;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app.pipboy .card,
+  .app.pipboy .assistant-bubble,
+  .app.pipboy .card::before,
+  .app.pipboy .card::after,
+  .app.pipboy .assistant-bubble::before,
+  .app.pipboy .assistant-bubble::after { animation: none !important; transition: none !important; }
+}
+
+
+/* Pip-OS refinement: borderless idle cards, animated terminal menu, calmer user messages. */
+.app.pipboy .card,
+.app.pipboy .assistant-bubble {
+  border: 1px solid transparent;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 255, 0, .025) 0, rgba(0, 255, 0, .025) 1px, transparent 1px, transparent 4px),
+    rgba(0, 255, 0, .035);
+  box-shadow: none;
+}
+.app.pipboy .card::before,
+.app.pipboy .assistant-bubble::before { opacity: 0; }
+.app.pipboy .card::after,
+.app.pipboy .assistant-bubble::after {
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0, 255, 0, .20) 0, rgba(0, 255, 0, .20) 1px, transparent 1px, transparent 3px);
+  transform: translateY(-100%);
+}
+.app.pipboy .card:hover,
+.app.pipboy .card:focus-within,
+.app.pipboy .assistant-bubble:hover {
+  border-color: var(--pip-green);
+  background-color: rgba(0, 255, 0, .045);
+  box-shadow: 0 0 12px #00ff001c, inset 0 0 16px #00ff0008;
+}
+.app.pipboy .card:hover::before,
+.app.pipboy .card:focus-within::before,
+.app.pipboy .assistant-bubble:hover::before { opacity: 1; }
+.app.pipboy .card:hover::after,
+.app.pipboy .card:focus-within::after,
+.app.pipboy .assistant-bubble:hover::after {
+  opacity: .55;
+  animation: pipboy-card-interference .62s steps(5, end) infinite;
+}
+.app.pipboy .user-bubble {
+  color: #a8dca0;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 255, 0, .018) 0, rgba(0, 255, 0, .018) 1px, transparent 1px, transparent 4px),
+    rgba(0, 45, 0, .42);
+  border: 1px solid rgba(0, 102, 0, .55);
+  box-shadow: none;
+}
+.app.pipboy .user-bubble:hover {
+  border-color: var(--pip-green);
+  box-shadow: 0 0 10px #00ff0018;
+}
+.app.pipboy .pipboy-console-menu {
+  position: relative;
+  z-index: 31;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  min-height: 48px;
+  padding: 0 clamp(16px, 4vw, 52px);
+  color: var(--pip-green);
+  background: rgba(0, 12, 0, .96);
+  border-bottom: 1px solid #005600;
+  font: 12px/1.4 'Roboto Mono', 'Lucida Console', monospace;
+  letter-spacing: .04em;
+  box-shadow: 0 8px 24px #0005;
+}
+.app.pipboy .console-prompt {
+  padding: 9px 14px 9px 0;
+  color: #5eaa5e;
+  white-space: nowrap;
+}
+.app.pipboy .pipboy-console-menu button {
+  position: relative;
+  min-height: 46px;
+  padding: 0 15px;
+  color: #8caf8c;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid #003b00;
+  border-radius: 0;
+  font: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color .15s ease, background .15s ease;
+}
+.app.pipboy .pipboy-console-menu button::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  background: var(--pip-green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .18s ease;
+}
+.app.pipboy .pipboy-console-menu button:hover,
+.app.pipboy .pipboy-console-menu button:focus-visible {
+  color: var(--pip-green-bright);
+  background: rgba(0, 255, 0, .055);
+  outline: none;
+  text-shadow: 0 0 8px #00ff0050;
+}
+.app.pipboy .pipboy-console-menu button:hover::after,
+.app.pipboy .pipboy-console-menu button:focus-visible::after { transform: scaleX(1); }
+.app.pipboy .menu-index {
+  margin-right: 8px;
+  color: #4c8d4c;
+  font-size: 10px;
+}
+.app.pipboy .console-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  color: #70ad70;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.app.pipboy .console-ready i {
+  width: 6px;
+  height: 6px;
+  background: var(--pip-green);
+  border-radius: 50%;
+  box-shadow: 0 0 7px var(--pip-green);
+  animation: pipboy-status-blink 1.5s steps(2, end) infinite;
+}
+.app.pipboy .console-cursor {
+  display: inline-block;
+  color: var(--pip-green);
+  animation: pipboy-cursor-blink .9s steps(2, end) infinite;
+}
+@keyframes pipboy-status-blink { 50% { opacity: .35; } }
+@keyframes pipboy-cursor-blink { 50% { opacity: 0; } }
+@media (max-width: 760px) {
+  .app.pipboy .pipboy-console-menu { padding: 4px 10px; gap: 0; }
+  .app.pipboy .console-prompt { width: 100%; padding: 7px 4px 3px; }
+  .app.pipboy .pipboy-console-menu button { flex: 1 1 auto; min-height: 40px; padding: 0 8px; font-size: 10px; }
+  .app.pipboy .console-ready { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app.pipboy .console-ready i,
+  .app.pipboy .console-cursor { animation: none !important; }
+}
+
+
+/* User refinement: use the Pip-Boy animation instead of the eyebrow label.
+   Idle cards have no continuous border; only animated corner brackets appear on hover. */
+.app.pipboy .start-work-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 8px;
+}
+.app.pipboy .pipboy-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 18px auto 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.app.pipboy .pipboy-eyebrow img {
+  display: block;
+  width: min(1100px, 72vw);
+  height: auto;
+  max-height: none;
+  max-width: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+  filter: drop-shadow(0 0 18px rgba(0, 255, 0, .28));
+}
+.app.pipboy .house-logo {
+  display: block;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.app.pipboy .welcome-icon {
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 112px;
+}
+.app.pipboy .welcome-icon .house-logo {
+  width: 100px;
+  height: 100px;
+}
+.app.pipboy .bot-avatar {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 64px;
+}
+.app.pipboy .bot-avatar .house-logo {
+  width: 56px;
+  height: 56px;
+}
+.app.pipboy .card,
+.app.pipboy .assistant-bubble {
+  border-color: transparent !important;
+}
+.app.pipboy .card:hover,
+.app.pipboy .card:focus-within,
+.app.pipboy .assistant-bubble:hover {
+  border-color: transparent !important;
+}
+.app.pipboy .card::before,
+.app.pipboy .assistant-bubble::before {
+  opacity: 0;
+  background:
+    linear-gradient(var(--pip-green), var(--pip-green)) left top / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) left top / 1px 18px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right top / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right top / 1px 18px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) left bottom / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) left bottom / 1px 18px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right bottom / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right bottom / 1px 18px no-repeat;
+}
+.app.pipboy .card:hover::before,
+.app.pipboy .card:focus-within::before,
+.app.pipboy .assistant-bubble:hover::before {
+  opacity: 1;
+}
+
+
+/* Final layout fixes: the console is the only top navigation; dialogs sit above CRT overlays. */
+.app.pipboy .pipboy-console-menu {
+  z-index: 100;
+  width: 100%;
+  box-sizing: border-box;
+}
+.app.pipboy .history-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  isolation: isolate;
+}
+.app.pipboy .history-panel {
+  position: relative;
+  z-index: 1001;
+}
+.app.pipboy .pipboy-eyebrow img {
+  height: auto;
+  max-width: 100%;
+}
+
+/* Fine tuning: give the hero copy breathing room and make archive entries feel like terminal records. */
+.app.pipboy .hero h1 { margin-bottom: 34px; }
+.app.pipboy .hero p { margin-bottom: 26px; }
+.app.pipboy .start-work-button { margin-top: 10px; }
+.app.pipboy .hero p { margin-top: 0; }
+.app.pipboy .history-list { gap: 10px; }
+.app.pipboy .history-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  padding: 15px 16px 14px 20px;
+  text-align: left;
+  border: 1px solid #31552a;
+  border-left: 3px solid var(--pip-green-dim);
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, rgba(0, 255, 0, .055), transparent 75%),
+    repeating-linear-gradient(0deg, rgba(0, 255, 0, .018) 0, rgba(0, 255, 0, .018) 1px, transparent 1px, transparent 4px),
+    #0a1409;
+  box-shadow: inset 0 0 14px rgba(0, 255, 0, .025);
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+.app.pipboy .history-item::before {
+  content: "ARCHIVE RECORD";
+  color: var(--pip-green-dim);
+  font: 10px/1.2 'Roboto Mono', monospace;
+  letter-spacing: .12em;
+}
+.app.pipboy .history-item strong {
+  color: var(--pip-green-bright);
+  font: 500 13px/1.5 'Roboto Mono', monospace;
+  overflow-wrap: anywhere;
+}
+.app.pipboy .history-item span { font: 11px/1.5 'Roboto Mono', monospace; }
+.app.pipboy .history-item small {
+  justify-self: start;
+  padding-top: 5px;
+  border-top: 1px solid #203b1b;
+  color: #6f9b62;
+  font: 10px/1.4 'Roboto Mono', monospace;
+}
+.app.pipboy .history-item:hover,
+.app.pipboy .history-item:focus-visible {
+  border-color: var(--pip-green);
+  border-left-color: var(--pip-green-bright);
+  background-color: #132411;
+  box-shadow: 0 0 14px rgba(0, 255, 0, .1), inset 0 0 18px rgba(0, 255, 0, .045);
+  outline: none;
+}
+
+
+/* Pin the Pip-OS console to the viewport; sticky was unreliable in this layout. */
+.app.pipboy {
+  padding-top: 48px;
+}
+.app.pipboy .pipboy-console-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
+@media (max-width: 760px) {
+  .app.pipboy {
+    padding-top: 76px;
+  }
+}
+
+
+/* Match the bot typing indicator to the green Pip-OS terminal palette. */
+.app.pipboy .typing {
+  background: rgba(0, 255, 0, .045);
+  border-color: rgba(0, 255, 0, .22);
+  box-shadow: inset 0 0 14px rgba(0, 255, 0, .035);
+}
+.app.pipboy .typing span {
+  background: var(--pip-green);
+  box-shadow: 0 0 7px rgba(0, 255, 0, .45);
+}
+
+
+/* Archive records use the same animated corner brackets as the other Pip-OS panels.
+   Keep the left edge inside the item box so it cannot be clipped by the panel. */
+.app.pipboy .history-list {
+  padding-left: 3px;
+  padding-right: 3px;
+}
+.app.pipboy .history-item {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent !important;
+  border-left: 1px solid transparent !important;
+  background:
+    linear-gradient(90deg, rgba(0, 255, 0, .055), transparent 75%),
+    repeating-linear-gradient(0deg, rgba(0, 255, 0, .018) 0, rgba(0, 255, 0, .018) 1px, transparent 1px, transparent 4px),
+    #0a1409;
+  box-shadow: none;
+}
+.app.pipboy .history-item::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(var(--pip-green), var(--pip-green)) left top / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) left top / 1px 18px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right top / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right top / 1px 18px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) left bottom / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) left bottom / 1px 18px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right bottom / 18px 1px no-repeat,
+    linear-gradient(var(--pip-green), var(--pip-green)) right bottom / 1px 18px no-repeat;
+  transition: opacity .12s ease;
+}
+.app.pipboy .history-item::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0, 255, 0, .2) 0, rgba(0, 255, 0, .2) 1px, transparent 1px, transparent 3px);
+  transform: translateY(-100%);
+}
+.app.pipboy .history-item > * {
+  position: relative;
+  z-index: 2;
+}
+.app.pipboy .history-item strong::before {
+  content: 'ARCHIVE RECORD';
+  display: block;
+  margin-bottom: 7px;
+  color: var(--pip-green-dim);
+  font: 10px/1.2 'Roboto Mono', monospace;
+  letter-spacing: .12em;
+}
+.app.pipboy .history-item:hover,
+.app.pipboy .history-item:focus-visible {
+  border-color: transparent !important;
+  background-color: #132411;
+  box-shadow: 0 0 14px rgba(0, 255, 0, .1), inset 0 0 18px rgba(0, 255, 0, .045);
+  outline: none;
+}
+.app.pipboy .history-item:hover::before,
+.app.pipboy .history-item:focus-visible::before { opacity: 1; }
+.app.pipboy .history-item:hover::after,
+.app.pipboy .history-item:focus-visible::after {
+  opacity: .55;
+  animation: pipboy-card-interference .62s steps(5, end) infinite;
+}
