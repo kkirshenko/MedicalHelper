@@ -1,5 +1,3 @@
-import { pipeline } from "@huggingface/transformers";
-
 const MODEL_ID = process.env.HF_CLASSIFIER_MODEL || "Xenova/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7";
 const LABELS = [
   ["symptoms", "симптомы и жалобы на самочувствие"],
@@ -41,7 +39,8 @@ function classifyByClearMedicationIntent(text) {
 async function getClassifier() {
   if (!classifierPromise) {
     console.log(`Loading medical text classifier: ${MODEL_ID}`);
-    classifierPromise = pipeline("zero-shot-classification", MODEL_ID, { device: "cpu" })
+    classifierPromise = import("@huggingface/transformers")
+      .then(({ pipeline }) => pipeline("zero-shot-classification", MODEL_ID, { device: "cpu" }))
       .then(model => {
         console.log("Medical text classifier is ready.");
         return model;
